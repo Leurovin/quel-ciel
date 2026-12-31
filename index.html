@@ -280,6 +280,10 @@ button.propo{width:100%;margin:0 0 8px;text-align:left}
 #chips{flex-wrap:wrap;overflow:visible}#chips button{flex:0 0 auto}
 @media(min-width:960px){#b-jours #jours{flex-wrap:wrap;overflow:visible}}
 .mgw+.mgw{margin-top:10px;border-top:1px solid var(--l);padding-top:6px}
+.quand{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;background:#10233f;color:#fff;border:2px solid #fff;border-radius:22px;padding:5px 16px;font-size:1.05rem;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px #0006;pointer-events:none}
+.cible{position:absolute;left:50%;top:50%;width:0;height:0;z-index:4;pointer-events:none}.cible i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;box-sizing:border-box;border-radius:50%;border:4px solid #e87400;background:#fff;box-shadow:0 0 0 3px #fff,0 0 0 7px #e8740088}.cible b{position:absolute;top:22px;left:0;transform:translateX(-50%);background:#e87400;color:#fff;border:2px solid #fff;border-radius:8px;padding:3px 10px;font-size:1rem;white-space:nowrap;box-shadow:0 2px 6px #0006}
+.carte-m:not(.grand) .quand{font-size:1.7rem}.carte-m:not(.grand) .cible b{font-size:1.6rem}
+#echelle em{flex:none;background:#10233f;font-style:normal;padding:0 6px}
 </style>
 </head>
 <body>
@@ -392,9 +396,9 @@ button.propo{width:100%;margin:0 0 8px;text-align:left}
 
 </div>
 </section>
-<section id="apropos" hidden><div class="c"><h2>À propos</h2><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+PHJlY3Qgd2lkdGg9IjEwOCIgaGVpZ2h0PSIxMDgiIHJ4PSIyNCIgZmlsbD0iI2U4NzQwMCIvPjxwYXRoIGQ9Ik01NCAxMkM3MCAzNCA4MiA1MSA4MiA2N2EyOCAyOCAwIDAgMS01NiAwQzI2IDUxIDM4IDM0IDU0IDEyeiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iNjYiIHI9IjEyIiBmaWxsPSIjZmZjNTNkIi8+PHBhdGggZD0iTTcwLjAgNjYuMEw3Ni4wIDY2LjAiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjUuMyA3Ny4zTDY5LjYgODEuNiIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NC4wIDgyLjBMNTQuMCA4OC4wIiBzdHJva2U9IiNmZmM1M2QiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQyLjcgNzcuM0wzOC40IDgxLjYiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzguMCA2Ni4wTDMyLjAgNjYuMCIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00Mi43IDU0LjdMMzguNCA1MC40IiBzdHJva2U9IiNmZmM1M2QiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTU0LjAgNTAuMEw1NC4wIDQ0LjAiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjUuMyA1NC43TDY5LjYgNTAuNCIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="Logo Quel Ciel" width="72" height="72"><p><strong>Quel Ciel</strong><br>Version V.2.10.0 (301226-1916)<br>29/12/2026</p><p>Vincent LEFRANT<br><a href="mailto:contact@vincentlefrant.fr">contact@vincentlefrant.fr</a></p>
+<section id="apropos" hidden><div class="c"><h2>À propos</h2><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+PHJlY3Qgd2lkdGg9IjEwOCIgaGVpZ2h0PSIxMDgiIHJ4PSIyNCIgZmlsbD0iI2U4NzQwMCIvPjxwYXRoIGQ9Ik01NCAxMkM3MCAzNCA4MiA1MSA4MiA2N2EyOCAyOCAwIDAgMS01NiAwQzI2IDUxIDM4IDM0IDU0IDEyeiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iNjYiIHI9IjEyIiBmaWxsPSIjZmZjNTNkIi8+PHBhdGggZD0iTTcwLjAgNjYuMEw3Ni4wIDY2LjAiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjUuMyA3Ny4zTDY5LjYgODEuNiIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NC4wIDgyLjBMNTQuMCA4OC4wIiBzdHJva2U9IiNmZmM1M2QiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQyLjcgNzcuM0wzOC40IDgxLjYiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzguMCA2Ni4wTDMyLjAgNjYuMCIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00Mi43IDU0LjdMMzguNCA1MC40IiBzdHJva2U9IiNmZmM1M2QiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTU0LjAgNTAuMEw1NC4wIDQ0LjAiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjUuMyA1NC43TDY5LjYgNTAuNCIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="Logo Quel Ciel" width="72" height="72"><p><strong>Quel Ciel</strong><br>Version V.2.11.0 (311226-0508)<br>29/12/2026</p><p>Vincent LEFRANT<br><a href="mailto:contact@vincentlefrant.fr">contact@vincentlefrant.fr</a></p>
 <p><button type="button" id="cmpre" hidden>Réafficher mes relevés Windy</button></p><p class="note">Projet P26-0034.</p><p class="note">Données : Open-Meteo.com (CC BY 4.0), usage non commercial. Vigilances : Météo-France via Opendatasoft. Fond de carte : IGN, Géoplateforme.</p></div></section>
-<footer>Données : <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), usage non commercial. « – » : donnée non fournie. La synthèse est la médiane des modèles cochés (onglet Modèles) : c'est un calcul automatique, pas un bulletin officiel. Pour les alertes, consulte la vigilance Météo-France.<br>Quel Ciel V.2.10.0 (301226-1916)</footer>
+<footer>Données : <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), usage non commercial. « – » : donnée non fournie. La synthèse est la médiane des modèles cochés (onglet Modèles) : c'est un calcul automatique, pas un bulletin officiel. Pour les alertes, consulte la vigilance Météo-France.<br>Quel Ciel V.2.11.0 (311226-0508)</footer>
 <script>
 const M=[["ECMWF","ecmwf_ifs"],["GFS","gfs_seamless"],["ICON","icon_global"],["ICON-EU","icon_eu"],["ICON-D2","icon_d2"],["AROME FR","meteofrance_arome_france"],["AROME HD","meteofrance_arome_france_hd"],["UKV","ukmo_uk_deterministic_2km"],["ARPEGE","meteofrance_arpege_europe"],["AIFS (IA)","ecmwf_aifs025_single"],["KNMI","knmi_harmonie_arome_europe"],["DMI","dmi_harmonie_arome_europe"],["GEM","gem_global"],["JMA","jma_seamless"]];
 const $=i=>document.getElementById(i);
@@ -593,23 +597,56 @@ const PAL={
  precipitation:[[0,[132,142,155]],[.1,[115,145,185]],[.5,[50,120,200]],[2,[40,170,170]],[5,[75,175,75]],[10,[215,200,55]],[20,[220,100,45]],[40,[175,40,110]]],
  cloud_cover:[[0,[100,125,160]],[50,[145,155,170]],[100,[225,228,232]]],
  snowfall:[[0,[132,142,155]],[.1,[165,150,205]],[1,[125,90,190]],[3,[190,80,180]],[8,[245,235,250]]],
- pressure_msl:[[980,[110,60,140]],[995,[60,100,180]],[1005,[70,150,160]],[1015,[90,160,100]],[1025,[180,160,70]],[1040,[175,90,60]]]};
+ pressure_msl:[[970,[90,45,130]],[980,[125,70,170]],[990,[70,90,185]],[1000,[50,135,190]],[1005,[55,160,160]],[1010,[80,165,110]],[1015,[135,170,75]],[1020,[200,165,55]],[1025,[215,125,50]],[1030,[195,80,55]],[1040,[145,45,55]]]};
 PAL.wind_gusts_10m=PAL.wind_speed_10m;
 function couleur(c,v){const p=PAL[c];let i=1;while(i<p.length-1&&v>p[i][0])i++;const[a,x]=p[i-1],[b,y]=p[i],k=Math.max(0,Math.min(1,(v-a)/(b-a)));return x.map((z,j)=>Math.round(z+(y[j]-z)*k))}
+/* sur les cartes : date et heure en grand, ville choisie repérée */
+function quandCarte(el,texte){
+  let b=el.querySelector(':scope>.quand');if(!b){b=document.createElement('div');b.className='quand';el.append(b)}
+  b.textContent=texte;b.hidden=!texte;
+}
+function cible(el){
+  el.querySelector(':scope>.cible')?.remove();
+  el.insertAdjacentHTML('beforeend',`<div class="cible"><i></i><b>${sur(lieu.name)}</b></div>`);
+}
+const jourHeure=d=>d.toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});
+/* isobares : lignes d'égale pression tracées sur la grille interpolée */
+function isobares(ex,v){
+  const N=48,P=512/N,g=[];let mi=1e9,ma=-1e9;
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const z=interp(v,i*P,j*P);g.push(z);mi=Math.min(mi,z);ma=Math.max(ma,z)}
+  const pas_=ma-mi<=8?1:ma-mi<=20?2:5;
+  for(let n=Math.ceil(mi/pas_)*pas_;n<=ma;n+=pas_){
+    const seg=[];
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+      const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([x,y])=>[x*P,y*P,g[y*(N+1)+x]-n]),pts=[];
+      for(let k=0;k<4;k++){const a=c[k],b=c[(k+1)%4];if((a[2]<0)!==(b[2]<0)){const t=a[2]/(a[2]-b[2]);pts.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}
+      for(let k=0;k+1<pts.length;k+=2)seg.push([pts[k],pts[k+1]]);
+    }
+    if(!seg.length)continue;
+    ex.beginPath();for(const[a,b]of seg){ex.moveTo(...a);ex.lineTo(...b)}
+    ex.strokeStyle='#fff';ex.lineWidth=2;ex.stroke();
+    const dedans=seg.filter(a=>a[0][1]>70&&a[0][1]<490);
+    if(!dedans.length)continue;
+    const m=dedans.reduce((a,b)=>Math.abs(b[0][0]-70)<Math.abs(a[0][0]-70)?b:a)[0];
+    ex.fillStyle='#10233f';ex.fillRect(m[0]-24,m[1]-10,48,20);ex.fillStyle='#fff';ex.font='700 15px system-ui';ex.fillText(n,m[0],m[1]+5);
+  }
+}
 function dessiner(){
   if(!G)return;const c=$("couche").value,i=G.d+pas,v=G.h.map(h=>h[c]?.[i]),ex=$("etiq").getContext("2d");
   const quand=G.t[i]?new Date(G.t[i]).toLocaleString("fr-FR",{weekday:"short",day:"numeric",hour:"2-digit"}):"";
   const unite={precipitation:"mm/h",wind_speed_10m:"km/h",wind_gusts_10m:"km/h",temperature_2m:"°C",cloud_cover:"% de nuages",snowfall:"cm/h",pressure_msl:"hPa"}[c];
-  $("echelle").innerHTML=PAL[c].map(([x,k])=>`<span style="background:rgb(${k})">${x}</span>`).join("");
-  ctx.clearRect(0,0,64,64);ex.clearRect(0,0,512,512);
+  $("echelle").innerHTML=PAL[c].map(([x,k])=>`<span style="background:rgb(${k})">${x}</span>`).join("")+`<em>${unite}</em>`;
+  ctx.clearRect(0,0,64,64);ex.clearRect(0,0,512,512);cible($('vue'));
+  quandCarte($('vue'),G.t[i]?jourHeure(new Date(G.t[i])):'');
   if(v.some(x=>x==null)){$("legende").textContent=quand+" : donnée non fournie par ce modèle.";return}
   const img=ctx.createImageData(64,64);
   for(let y=0;y<64;y++)for(let x=0;x<64;x++){const k=couleur(c,interp(v,x*8+4,y*8+4)),o=(y*64+x)*4;img.data.set([...k,255],o)}
   ctx.putImageData(img,0,0);
   const d=c==="precipitation"||c==="snowfall"?1:0;
-  ex.font="600 17px system-ui";ex.textAlign="center";ex.lineWidth=4;ex.strokeStyle="#0009";ex.fillStyle="#fff";
-  for(const y of[96,256,416])for(const x of[96,256,416]){const t=interp(v,x,y).toFixed(d)+(c==="temperature_2m"?"°":"");ex.strokeText(t,x,y-12);ex.fillText(t,x,y-12)}
-  ex.beginPath();ex.arc(256,256,7,0,7);ex.fillStyle="#9e0303";ex.fill();ex.lineWidth=3;ex.strokeStyle="#fff";ex.stroke();
+  ex.textAlign="center";
+  if(c==="pressure_msl")isobares(ex,v);
+  ex.font="700 19px system-ui";ex.lineWidth=4;ex.strokeStyle="#0009";ex.fillStyle="#fff";
+  for(const y of[96,256,416])for(const x of[96,256,416]){const t=interp(v,x,y).toFixed(d)+(c==="temperature_2m"?"°":"");ex.strokeText(t,x,y-28);ex.fillText(t,x,y-28)}
   $("legende").textContent=`${quand} : ${interp(v,256,256).toFixed(d)} ${unite} à ${lieu.name}.`;
 }
 function souffle(){
@@ -1323,7 +1360,7 @@ async function radar60(force){
 function piafDessine(){
   const v=lieu,la=+v.latitude,lo=+v.longitude,el=$('p60-plan');$('p60').hidden=false;$('heure1').hidden=true;
   const pos_=fond(el,la,lo,9),[cx,cy]=merc(la,lo,9);
-  el.insertAdjacentHTML('beforeend','<canvas width="256" height="256"></canvas><i class="ici" style="left:50%;top:50%"></i>');
+  el.insertAdjacentHTML('beforeend','<canvas width="256" height="256"></canvas>');cible(el);
   piaf.geo=Array.from({length:256},(_,i)=>inv(cx-256+i*2+1,cy-256+i*2+1,9));
   $('p60-cur').max=piaf.images.length-1;
   const moi=piaf.images.map(x=>enMmH(x.g,la,lo)),haut=Math.max(2,...moi.map(x=>x||0));
@@ -1337,7 +1374,7 @@ function piafImage(i){
   if(!piaf)return;piafPas=i;const x=piaf.images[i],c=$('p60-plan').querySelector('canvas'),ctx_=c.getContext('2d'),img=ctx_.createImageData(256,256);
   for(let y=0;y<256;y++){const la=piaf.geo[y][0];for(let x_=0;x_<256;x_++){const v=enMmH(x.g,la,piaf.geo[x_][1]);if(v==null||v<PIAF_PAL[0][0])continue;
     let k=0;while(k<PIAF_PAL.length-1&&v>=PIAF_PAL[k+1][0])k++;img.data.set([...PIAF_PAL[k][1],200],(y*256+x_)*4)}}
-  ctx_.putImageData(img,0,0);$('p60-cur').value=i;
+  ctx_.putImageData(img,0,0);$('p60-cur').value=i;quandCarte($('p60-plan'),'Prévision '+jourHeure(new Date(x.t)));
   const moi=enMmH(x.g,+lieu.latitude,+lieu.longitude);
   $('p60-quand').textContent=`${heureParis(x.t)} : ${moi==null?'–':f(moi,1)+' mm/h'} à ${lieu.name}`;
   $('p60-barres').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('actif',k===i));
@@ -1454,6 +1491,7 @@ function mosaique(el,la,lo,z,url,classe){
 }
 let R=null,rpas=0,rjeu=null,rclef="";
 function rimage(i){if(!R)return;rpas=i;$("radar").querySelectorAll("img[data-i]").forEach(e=>e.style.opacity=+e.dataset.i===i?.75:0);
+  quandCarte($("radar"),jourHeure(new Date(R.radar.past[i].time*1000)));
   $("rquand").textContent="Pluie observée à "+new Date(R.radar.past[i].time*1000).toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"});$("rcurseur").value=i}
 const rstop=()=>{clearInterval(rjeu);rjeu=null;$("rjouer").textContent="▶"};
 async function radar(){
@@ -1462,7 +1500,7 @@ async function radar(){
   try{const j=await json("https://api.rainviewer.com/public/weather-maps.json");if(k!==rclef)return;if(!j.radar?.past?.length)throw new Error("vide");R=j;
     const p=mosaique(el,lieu.latitude,lieu.longitude,7,tuile);
     j.radar.past.forEach((im,i)=>{const n=el.children.length;mosaique(el,lieu.latitude,lieu.longitude,7,(z,x,y)=>`${j.host}${im.path}/256/${z}/${x}/${y}/2/1_1.png`);[...el.children].slice(n).forEach(e=>{e.dataset.i=i;e.style.opacity=0})});
-    el.insertAdjacentHTML("beforeend",'<i class="ici" style="left:50%;top:50%"></i>');
+    cible(el);
     $("rcurseur").max=j.radar.past.length-1;rimage(j.radar.past.length-1);
   }catch(x){rclef="";$("rquand").textContent="Radar indisponible. Vérifie ta connexion."}
 }
