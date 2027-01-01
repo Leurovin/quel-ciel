@@ -229,15 +229,20 @@ button.propo{width:100%;margin:0 0 8px;text-align:left}
 .al-c input{width:70px;flex:none}.al-c select{max-width:60%}
 #aj-q{flex:1;min-width:0}
 #cmp [data-t]{position:relative;cursor:pointer}
+#heures td[data-t]{position:relative;cursor:pointer}
+#heures [data-t].vise::after,#heures [data-t].l0::after,#heures [data-t].l1::after,#heures [data-t].l2::after{content:'';position:absolute;top:0;bottom:0;left:0;width:3px;background:#8a8f98;pointer-events:none}
+#heures [data-t].vise{background:#8a8f9826}
+#heures [data-t].l0::after{background:#d32f2f}#heures [data-t].l1::after{background:#1565c0}#heures [data-t].l2::after{background:#2e7d32}
 #cmp [data-t].vise::after,#cmp [data-t].l0::after,#cmp [data-t].l1::after,#cmp [data-t].l2::after{content:'';position:absolute;top:0;bottom:0;left:0;width:3px;background:#8a8f98;pointer-events:none}
 #cmp [data-t].vise{background:#8a8f9826}
 #cmp [data-t].l0{background:#d32f2f24}#cmp [data-t].l0::after{background:#d32f2f}
 #cmp [data-t].l1{background:#1565c024}#cmp [data-t].l1::after{background:#1565c0}
 #cmp [data-t].l2{background:#2e7d3224}#cmp [data-t].l2::after{background:#2e7d32}
 #cmp-lg{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;background:var(--bg)}
-#cmp-lg .puce{color:#fff;border-radius:12px;padding:3px 9px;font-size:.8rem}
-#cmp-lg .puce.l0{background:#d32f2f}#cmp-lg .puce.l1{background:#1565c0}#cmp-lg .puce.l2{background:#2e7d32}
+#h-lg .puce,#cmp-lg .puce{color:#fff;border-radius:12px;padding:3px 9px;font-size:.8rem}
+#h-lg .puce.l0,#cmp-lg .puce.l0{background:#d32f2f}#h-lg .puce.l1,#cmp-lg .puce.l1{background:#1565c0}#h-lg .puce.l2,#cmp-lg .puce.l2{background:#2e7d32}
 #cmp-lg button{margin-left:auto}
+#h-lg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px}#h-lg[hidden]{display:none}#h-lg button{margin-left:auto}
 #grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;gap:8px;align-items:start}
 #grille>.carte-m{margin:0;min-width:0;cursor:pointer}
 .carte-m>h2{display:flex;justify-content:space-between;align-items:center;gap:4px}
@@ -308,7 +313,7 @@ button.propo{width:100%;margin:0 0 8px;text-align:left}
 <p class="lg" style="padding:0"><span><i style="background:#92c6ff"></i>faible</span><span><i style="background:#1950c8"></i>modérée</span><span><i style="background:#ffc828"></i>forte</span><span><i style="background:#c81e28"></i>très forte</span></p></div>
 
 <p class="note">Prévision PIAF de Météo-France : échos radar prolongés et modèle. Ce n'est pas une observation. Fond : IGN.</p></div>
-<div class="c" id="b-jours"><div id="jours"></div><div id="tete-j"></div><div id="heures"></div>
+<div class="c" id="b-jours"><div id="jours"></div><div id="tete-j"></div><div id="heures"></div><div id="h-lg" hidden></div>
 <div class="lg" id="leg-mg" hidden><span><i style="background:#82c0f5"></i>Bruine</span><span><i style="background:#1770c9"></i>Pluie</span><span><i style="background:repeating-linear-gradient(45deg,#1770c9 0 2px,#d5e8ff 2px 4px)"></i>Averses</span><span><i style="background:#c0262d"></i>Verglaçante</span><span><i style="background:#6c5dd0"></i>Neige</span><span><i style="background:#d9d2f7;border:1px solid #6c5dd0"></i>Averses de neige</span></div>
 <div class="outils"><select id="pas-h" aria-label="Pas horaire"><option value="1">Pas : 1 h</option><option value="3">Pas : 3 h</option></select><button type="button" id="vue-h">Vue : simple</button><select id="src-h" aria-label="Source des heures"><option value="">Synthèse</option></select></div>
 <details><summary>Légende des pictos</summary><div id="leg-pic"></div></details><div class="c" id="detail"></div></div>
@@ -398,9 +403,9 @@ button.propo{width:100%;margin:0 0 8px;text-align:left}
 
 </div>
 </section>
-<section id="apropos" hidden><div class="c"><h2>À propos</h2><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+PHJlY3Qgd2lkdGg9IjEwOCIgaGVpZ2h0PSIxMDgiIHJ4PSIyNCIgZmlsbD0iI2U4NzQwMCIvPjxwYXRoIGQ9Ik01NCAxMkM3MCAzNCA4MiA1MSA4MiA2N2EyOCAyOCAwIDAgMS01NiAwQzI2IDUxIDM4IDM0IDU0IDEyeiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iNjYiIHI9IjEyIiBmaWxsPSIjZmZjNTNkIi8+PHBhdGggZD0iTTcwLjAgNjYuMEw3Ni4wIDY2LjAiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjUuMyA3Ny4zTDY5LjYgODEuNiIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NC4wIDgyLjBMNTQuMCA4OC4wIiBzdHJva2U9IiNmZmM1M2QiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQyLjcgNzcuM0wzOC40IDgxLjYiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzguMCA2Ni4wTDMyLjAgNjYuMCIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00Mi43IDU0LjdMMzguNCA1MC40IiBzdHJva2U9IiNmZmM1M2QiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTU0LjAgNTAuMEw1NC4wIDQ0LjAiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjUuMyA1NC43TDY5LjYgNTAuNCIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="Logo Quel Ciel" width="72" height="72"><p><strong>Quel Ciel</strong><br>Version V.2.13.0 (311226-0517)<br>29/12/2026</p><p>Vincent LEFRANT<br><a href="mailto:contact@vincentlefrant.fr">contact@vincentlefrant.fr</a></p>
+<section id="apropos" hidden><div class="c"><h2>À propos</h2><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+PHJlY3Qgd2lkdGg9IjEwOCIgaGVpZ2h0PSIxMDgiIHJ4PSIyNCIgZmlsbD0iI2U4NzQwMCIvPjxwYXRoIGQ9Ik01NCAxMkM3MCAzNCA4MiA1MSA4MiA2N2EyOCAyOCAwIDAgMS01NiAwQzI2IDUxIDM4IDM0IDU0IDEyeiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iNjYiIHI9IjEyIiBmaWxsPSIjZmZjNTNkIi8+PHBhdGggZD0iTTcwLjAgNjYuMEw3Ni4wIDY2LjAiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjUuMyA3Ny4zTDY5LjYgODEuNiIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NC4wIDgyLjBMNTQuMCA4OC4wIiBzdHJva2U9IiNmZmM1M2QiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQyLjcgNzcuM0wzOC40IDgxLjYiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzguMCA2Ni4wTDMyLjAgNjYuMCIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00Mi43IDU0LjdMMzguNCA1MC40IiBzdHJva2U9IiNmZmM1M2QiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTU0LjAgNTAuMEw1NC4wIDQ0LjAiIHN0cm9rZT0iI2ZmYzUzZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjUuMyA1NC43TDY5LjYgNTAuNCIgc3Ryb2tlPSIjZmZjNTNkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="Logo Quel Ciel" width="72" height="72"><p><strong>Quel Ciel</strong><br>Version V.2.18.0 (010127-1315)<br>29/12/2026</p><p>Vincent LEFRANT<br><a href="mailto:contact@vincentlefrant.fr">contact@vincentlefrant.fr</a></p>
 <p><button type="button" id="cmpre" hidden>Réafficher mes relevés Windy</button></p><p class="note">Projet P26-0034.</p><p class="note">Données : Open-Meteo.com (CC BY 4.0), usage non commercial. Vigilances : Météo-France via Opendatasoft. Fond de carte : IGN, Géoplateforme.</p></div></section>
-<footer>Données : <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), usage non commercial. « – » : donnée non fournie. La synthèse est la médiane des modèles cochés (onglet Modèles) : c'est un calcul automatique, pas un bulletin officiel. Pour les alertes, consulte la vigilance Météo-France.<br>Quel Ciel V.2.13.0 (311226-0517)</footer>
+<footer>Données : <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), usage non commercial. « – » : donnée non fournie. La synthèse est la médiane des modèles cochés (onglet Modèles) : c'est un calcul automatique, pas un bulletin officiel. Pour les alertes, consulte la vigilance Météo-France.<br>Quel Ciel V.2.18.0 (010127-1315)</footer>
 <script>
 const M=[["ECMWF","ecmwf_ifs"],["GFS","gfs_seamless"],["ICON","icon_global"],["ICON-EU","icon_eu"],["ICON-D2","icon_d2"],["AROME FR","meteofrance_arome_france"],["AROME HD","meteofrance_arome_france_hd"],["UKV","ukmo_uk_deterministic_2km"],["ARPEGE","meteofrance_arpege_europe"],["AIFS (IA)","ecmwf_aifs025_single"],["KNMI","knmi_harmonie_arome_europe"],["DMI","dmi_harmonie_arome_europe"],["GEM","gem_global"],["JMA","jma_seamless"]];
 const $=i=>document.getElementById(i);
@@ -413,7 +418,7 @@ async function charger(v){
   $("sous").textContent=v.name+" : 14 modèles, une synthèse";C=null;vig=null;$("corrtxt").textContent="";$("alertes").textContent="";
   $("etat").textContent="Chargement…";$("tab").textContent="";D=[];
   const champs=[...V].map(o=>o.value).filter(x=>x!=="temps").join(",")+",weather_code,cloud_cover_low,cloud_cover_mid,cloud_cover_high";
-  lieu=v;loisirs(v);B={};$("actu").textContent="";$("heures").textContent="";$("jours").textContent="";$("tete-j").textContent="";$("heures").textContent="";$("graphe").textContent="";$("scores").textContent="";
+  lieu=v;loisirs(v);B={};if(location.hostname==="appassets.androidplatform.net")fetch(`/relais/widget?la=${v.latitude}&lo=${v.longitude}&n=${encodeURIComponent(v.name)}`).catch(()=>{});$("actu").textContent="";$("heures").textContent="";$("jours").textContent="";$("tete-j").textContent="";$("heures").textContent="";$("graphe").textContent="";$("scores").textContent="";
   const res=await Promise.allSettled(M.map(m=>json(`https://api.open-meteo.com/v1/forecast?latitude=${v.latitude}&longitude=${v.longitude}&hourly=${champs}&models=${m[1]}&timezone=Europe%2FParis&forecast_days=15`)));
   if(moi!==n)return;
   D=res.map((r,i)=>({nom:M[i][0],h:r.status==="fulfilled"?r.value.hourly:null}));
@@ -1050,11 +1055,14 @@ const limiteNeige=iso=>iso==null?'–':iso-300<=150?'sol':Math.round((iso-300)/1
 function tableHeures(){
   const j=J[sel];if(!j)return;
   $('tete-j').innerHTML=`<span><b class="lieu-j">📍 ${sur(lieu.name)}</b> ${new Date(j.j+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span><span class="badge ${j.fia}">Confiance ${confiance(j,sel)}/5</span>`;
-  const L=heuresDuJour(j.j),el=$('heures');$('leg-mg').hidden=!vueMg;
+  const L=heuresDuJour(j.j),el=$('heures');$('leg-mg').hidden=!vueMg;$('h-lg').hidden=vueMg||!L.length;
   if(!L.length){el.innerHTML='<p class="note" style="padding:0 12px">Pas de données horaires pour ce jour.</p>';return}
   if(vueMg){el.innerHTML=meteogramme(L);return}
   const tr=(n,v,c='')=>`<tr class="${c}"><th>${n}</th>${L.map(h=>`<td>${v(h)}</td>`).join('')}</tr>`;
   el.innerHTML=`<div class="th"><table><tbody>${tr('Heure',h=>+h.t.slice(11,13)+' h','gr')}${tr('Ciel',h=>ic(h.p[0],null,h.nuit))}${tr('Type',h=>`<small style="display:block">${h.type||'–'}</small>`)}${tr('Temp.',h=>f(h.T)+'°','jn gr')}${tr('Ressenti',h=>f(h.R)+'°','jn')}${tr('mm',h=>quantite(h.p[0],h.P,h.S),'bl')}<tr class="gr"><th>Vent km/h</th>${L.map(h=>`<td style="background:${tVent(h.V)}">${fleche(h.D)}${f(h.V)}</td>`).join('')}</tr><tr><th>Rafales</th>${L.map(h=>`<td style="background:${tVent(h.G)}">${f(h.G)}</td>`).join('')}</tr><tr><th>Pression hPa</th>${L.map(h=>`<td style="background:${tPression(h.Pa)}">${f(h.Pa)}</td>`).join('')}</tr></tbody></table></div>${echelleVent()}${echellePression()}<p class="note cles"><b class="v-pluie">Pluie (mm)</b> · <b class="v-averse">Averses (mm)</b> · <b class="v-neige">Neige (cm)</b></p>`;
+  // chaque colonne porte son heure, pour les barres de repère
+  el.querySelectorAll('tr').forEach(ligne=>L.forEach((h,k)=>ligne.cells[k+1].dataset.t=h.t));
+  lignesHeures();
 }
 /* la limite pluie-neige n'est montrée que si elle peut concerner le lieu */
 const neigeUtile=(L,alt)=>(alt??0)>=800||L.some(h=>h.S>=.05||(h.iso!=null&&h.iso-300<=(alt??200)+500));
@@ -1155,22 +1163,29 @@ $('cmp-j').onchange=()=>{cmpJours=+$('cmp-j').value;cmpPas=cmpJours>5&&cmpPas<3?
 $('cmp-p').onchange=()=>{cmpPas=+$('cmp-p').value;comparer()};
 
 /* lignes de comparaison : survol = aperçu, clic ou appui = ligne figée (3 au maximum) */
-let figees=[null,null,null],ordre=[],survol=null;
-function lignes(){
-  const h=horloge();figees=figees.map(t=>t&&t>=h?t:null);ordre=ordre.filter(i=>figees[i]);
-  document.querySelectorAll('#cmp [data-t]').forEach(c=>{const i=figees.indexOf(c.dataset.t);[0,1,2].forEach(k=>c.classList.toggle('l'+k,k===i));c.classList.toggle('vise',i<0&&c.dataset.t===survol)});
-  $('cmp-lg').innerHTML=ordre.length?figees.map((t,i)=>t?`<span class="puce l${i}">${new Date(t).toLocaleDateString('fr-FR',{weekday:'short'})} ${+t.slice(11,13)} h</span>`:'').join('')+'<button type="button" id="cmp-eff">Tout effacer</button>':'<span class="note">Touche une heure pour figer une ligne (3 au maximum).</span>';
-  if($('cmp-eff'))$('cmp-eff').onclick=()=>{figees=[null,null,null];ordre=[];survol=null;lignes()};
+function reperes(zone,legende){
+  let figees=[null,null,null],ordre=[],survol=null;
+  function lignes(){
+    const h=horloge();figees=figees.map(t=>t&&t>=h?t:null);ordre=ordre.filter(i=>figees[i]);
+    document.querySelectorAll(`#${zone} [data-t]`).forEach(c=>{const i=figees.indexOf(c.dataset.t);[0,1,2].forEach(k=>c.classList.toggle('l'+k,k===i));c.classList.toggle('vise',i<0&&c.dataset.t===survol)});
+    const lg=$(legende);
+    lg.innerHTML=ordre.length?figees.map((t,i)=>t?`<span class="puce l${i}">${new Date(t).toLocaleDateString('fr-FR',{weekday:'short'})} ${+t.slice(11,13)} h</span>`:'').join('')+'<button type="button" class="eff">Tout effacer</button>':'<span class="note">Touche une heure pour figer une ligne (3 au maximum).</span>';
+    const e=lg.querySelector('.eff');if(e)e.onclick=()=>{figees=[null,null,null];ordre=[];survol=null;lignes()};
+  }
+  function figer(t){
+    let i=figees.indexOf(t);
+    if(i>=0){figees[i]=null;ordre=ordre.filter(x=>x!==i)}
+    else{i=figees.indexOf(null);if(i<0)i=ordre.shift();figees[i]=t;ordre.push(i)}
+    survol=null;lignes();
+  }
+  $(zone).addEventListener('click',e=>{const c=e.target.closest('[data-t]');if(c)figer(c.dataset.t)});
+  $(zone).addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('[data-t]'),t=c?c.dataset.t:survol;if(t!==survol){survol=t;lignes()}});
+  $(zone).addEventListener('pointerleave',()=>{if(survol){survol=null;lignes()}});
+  return lignes;
 }
-function figer(t){
-  let i=figees.indexOf(t);
-  if(i>=0){figees[i]=null;ordre=ordre.filter(x=>x!==i)}
-  else{i=figees.indexOf(null);if(i<0)i=ordre.shift();figees[i]=t;ordre.push(i)}
-  survol=null;lignes();
-}
-$('cmp').addEventListener('click',e=>{const c=e.target.closest('[data-t]');if(c)figer(c.dataset.t)});
-$('cmp').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('[data-t]'),t=c?c.dataset.t:survol;if(t!==survol){survol=t;lignes()}});
-$('cmp').addEventListener('pointerleave',()=>{if(survol){survol=null;lignes()}});
+let lignesCmp,lignesJ;
+function lignes(){(lignesCmp??=reperes('cmp','cmp-lg'))()}
+function lignesHeures(){(lignesJ??=reperes('heures','h-lg'))()}
 
 /* Direct : stations, qualité de l'air, détail d'une station */
 let triSt='dist',liste=[];
